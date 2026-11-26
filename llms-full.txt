@@ -1,0 +1,80 @@
+# Agentic Atlas: reference and starter templates
+
+Agentic Atlas is an educational starting point. Client implementations, supported paths, and protocol versions change; consult primary sources before relying on an example. Token counts are illustrative, not tokenizer measurements. A linter or hash does not prove safety.
+
+## The stack
+
+### AGENTS.md — project instructions
+- Curious mind: a house manual for an assistant working in a project.
+- Knowledge worker: a shared brief for team conventions.
+- Engineer: repository-scoped instructions; lookup and precedence depend on the client.
+- Source: https://agents.md/
+
+### Agent Skills / SKILL.md — reusable procedures
+- Curious mind: a recipe for a recurring task.
+- Knowledge worker: a reusable playbook with a clear trigger.
+- Engineer: a directory with a SKILL.md containing metadata and instructions; optional resources can support it.
+- Source: https://agentskills.io/
+
+### MCP — tool and data connectivity
+- Curious mind: a common connector for assistants and tools.
+- Knowledge worker: connect compatible tools and data to an assistant.
+- Engineer: a protocol based on JSON-RPC for communication between hosts, clients, and servers.
+- Source: https://modelcontextprotocol.io/
+
+### A2A — agent collaboration
+- Curious mind: a way for different agents to coordinate.
+- Knowledge worker: delegate a task to a specialist.
+- Engineer: a protocol for agent discovery and task exchange; secure delegation remains a design responsibility.
+- Source: https://a2a-protocol.org/
+
+### AG-UI — agent/user interaction
+- Curious mind: a way for an app to show what an agent is doing.
+- Knowledge worker: updates that make a workflow more transparent.
+- Engineer: an event-based protocol connecting agent execution and user interfaces.
+- Source: https://docs.ag-ui.com/
+
+### llms.txt — documentation discovery
+- Curious mind: a concise guide to a website for AI tools.
+- Knowledge worker: a text-based index of useful documentation.
+- Engineer: a proposed Markdown site index; adoption and client behavior vary.
+- Source: https://llmstxt.org/
+
+## Starter AGENTS.md
+
+```markdown
+# Project instructions
+- Read the project README before making changes.
+- Run the documented tests before finishing.
+- Never commit credentials or secrets.
+- Keep changes focused and document important assumptions.
+```
+
+## Starter SKILL.md
+
+```markdown
+---
+name: weekly-synthesis
+description: Use when summarizing weekly notes and metrics into a concise brief.
+---
+# Weekly synthesis
+## Instructions
+1. Review the supplied notes and metrics.
+2. Identify wins, risks, and next actions.
+3. Cite sources and flag missing information.
+## Guardrails
+Do not invent facts or disclose sensitive information.
+```
+
+## Starter checks
+
+The site's builder checks for a lowercase hyphenated name, a description no longer than 1,024 characters, and nonempty instructions. These are basic hints, not a complete validator or security audit. Follow the current Agent Skills specification for authoritative requirements.
+
+## Emerging gaps
+
+- Provenance and permissions: how to establish origin and constrain execution of tools and skills.
+- Memory portability: how to share useful context across clients while protecting private data.
+- Evaluation: how to measure agent and skill behavior consistently across environments.
+- Delegation: how to propagate narrowly scoped permissions across organizational boundaries.
+
+These are open questions, not claims of universally adopted standards.
