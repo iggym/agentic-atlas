@@ -8,6 +8,7 @@ This `docs/` directory captures the complete product goals, UX adoption principl
 |---|---|
 | [goals.md](./goals.md) | Master vision, 3-tier product loop, Content & UX Adoption Principles, and Two-Stage Evolution (**Stage 1: Next Level** daily utility -> **Stage 2: The Stratosphere** programmable edge infrastructure & marketplace on Cloudflare + Supabase). |
 | [specs.md](./specs.md) | Technical specifications & interface contracts: single-file zero-dependency `index.html` invariants, editorial visual tokens, 7-standard corpus, Vendor-Neutral Client Compatibility Matrix, `AtlasCore` / `AtlasStore` & DOM/hash contracts, Security X-Ray & SHA-256 provenance manifest, Cloudflare Edge Worker (`worker.js`) routes, and hardened Supabase Postgres/RLS schema (`supabase/schema.sql`). |
+| [building.md](./building.md) | Implementation & build guide: zero-build frontend structure, local testing, Worker setup, and Supabase database provisioning. |
 | [plans.md](./plans.md) | Master execution plan: 30-feature inventory (`F1`–`F30`), 3-Agent Parallel Swarm breakdown (`Agent A`, `Agent B`, `Agent C`), milestones `M1`–`M4` + parallel E2E testing track, Browser Agent verification protocol (`1440x900`, `1024x768`, `390x844`), and zero-cost production deployment runbook. |
 | [roadmap.md](./roadmap.md) | High-level milestone sequence from Foundation -> Next Level -> The Stratosphere. |
 
