@@ -1,20 +1,15 @@
 # Agentic Standards Studio
 
-> Interactive 3-lens reference atlas (Consumer, Knowledge Worker, Engineer), live token-budget sandbox, GitHub repo analyzer, SHA-256 security provenance auditor, and hosted Cloudflare + Supabase MCP/Markdown control plane for AI agent standards.
+> An educational reference, interactive workbench, and optional hosted MCP/Markdown control plane for AI agent conventions (`AGENTS.md`, `SKILL.md`, `MCP`, `A2A`, `AG-UI`, `llms.txt`, and portable `MEMORY.md`).
 
-## Standards Covered
-- [AGENTS.md](https://agentic-standards.pages.dev/#std=agents-md): Always-on repository-scoped context and invariants with hierarchical directory precedence.
-- [Agent Skills (SKILL.md)](https://agentic-standards.pages.dev/#std=skill-md): Progressive-disclosure workflow folders (`SKILL.md` YAML frontmatter, `scripts/`, `references/`, `assets/`).
-- [Model Context Protocol (MCP)](https://agentic-standards.pages.dev/#std=mcp): JSON-RPC 2.0 Streamable HTTP and stdio protocol connecting agents to external tools, prompts, and resources.
-- [Agent2Agent (A2A) & ACP](https://agentic-standards.pages.dev/#std=a2a-acp): Cross-framework agent discovery via `/.well-known/agent-card.json` and task delegation.
-- [AG-UI Protocol](https://agentic-standards.pages.dev/#std=ag-ui): Standardized frontend event stream (`RUN_STARTED`, `STATE_DELTA`, generative UI) between agent loops and UIs.
-- [llms.txt](https://agentic-standards.pages.dev/#std=llms-txt): Domain-root Markdown index for token-efficient web agent discovery.
+## The stack
+- [AGENTS.md](https://agentic-standards.pages.dev/#std=agents-md): Repository-scoped project instructions and invariants.
+- [Agent Skills / SKILL.md](https://agentic-standards.pages.dev/#std=skill-md): Reusable procedures with YAML metadata and progressive disclosure.
+- [MCP](https://agentic-standards.pages.dev/#std=mcp): JSON-RPC protocol connecting assistants to external tools, prompts, and resources.
+- [A2A](https://agentic-standards.pages.dev/#std=a2a-acp): Cross-framework agent discovery and task delegation.
+- [AG-UI](https://agentic-standards.pages.dev/#std=ag-ui): Event-based protocol connecting agent execution and user interfaces.
+- [llms.txt](https://agentic-standards.pages.dev/#std=llms-txt): Domain-root Markdown index for documentation discovery.
+- [MEMORY.md](https://agentic-standards.pages.dev/#std=memory-md): Portable cross-harness working memory with distilled context.
 
-## Interactive Workbench & Edge Endpoints
-- **Context & Precedence Sandbox:** Simulates `cwd` inheritance, eager vs. lazy token overhead, and static lint rules (`CTX-001`, `SKL-002`, `SEC-003`).
-- **GitHub Repo-to-Standards Analyzer:** Scans public GitHub repositories and synthesizes tailored `AGENTS.md` baselines.
-- **Security X-Ray & Provenance:** Audits third-party `SKILL.md` and `mcp.json` artifacts for indirect prompt injection, exfiltration, and leaked secrets, issuing SHA-256 fingerprints.
-- **Hosted Edge Protocols:** Serves `GET /u/:handle/:slug` (raw Markdown + `X-Provenance-SHA256`), `GET /u/:handle/install.sh`, `GET /u/:handle/.well-known/agent-card.json`, and `POST /mcp/:handle` (Streamable HTTP MCP).
-
-## Full Documentation Corpus
-- [Complete Reference, Schemas & Starter Templates](https://agentic-standards.pages.dev/llms-full.txt)
+## Reference & starter templates
+- [Complete reference, workbench guide, and starter templates](https://agentic-standards.pages.dev/llms-full.txt): Full plain-text corpus covering all standards, starter files, basic validation hints, and emerging ecosystem gaps.

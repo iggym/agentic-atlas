@@ -1,44 +1,49 @@
-# Agentic Atlas: reference and starter templates
+# Agentic Standards Studio: reference, workbench, and starter templates
 
-Agentic Atlas is an educational starting point. Client implementations, supported paths, and protocol versions change; consult primary sources before relying on an example. Token counts are illustrative, not tokenizer measurements. A linter or hash does not prove safety.
+Agentic Standards Studio is an educational starting point and interactive workbench. Client implementations, supported directory paths, and protocol versions change; consult primary sources before relying on an example. Token counts are illustrative estimates, not exact tokenizer measurements. A static linter or SHA-256 hash verifies content integrity and catches common patterns, not complete safety.
 
 ## The stack
 
 ### AGENTS.md — project instructions
 - Curious mind: a house manual for an assistant working in a project.
 - Knowledge worker: a shared brief for team conventions.
-- Engineer: repository-scoped instructions; lookup and precedence depend on the client.
+- Engineer: repository-scoped instructions; directory lookup and precedence depend on the client.
 - Source: https://agents.md/
 
 ### Agent Skills / SKILL.md — reusable procedures
-- Curious mind: a recipe for a recurring task.
+- Curious mind: a recipe card for a recurring task.
 - Knowledge worker: a reusable playbook with a clear trigger.
-- Engineer: a directory with a SKILL.md containing metadata and instructions; optional resources can support it.
+- Engineer: a directory containing a `SKILL.md` file with YAML metadata and instructions; optional `scripts/`, `references/`, and `assets/` can support it.
 - Source: https://agentskills.io/
 
 ### MCP — tool and data connectivity
 - Curious mind: a common connector for assistants and tools.
 - Knowledge worker: connect compatible tools and data to an assistant.
-- Engineer: a protocol based on JSON-RPC for communication between hosts, clients, and servers.
+- Engineer: a protocol based on JSON-RPC for communication between hosts, clients, and servers over stdio or Streamable HTTP.
 - Source: https://modelcontextprotocol.io/
 
 ### A2A — agent collaboration
 - Curious mind: a way for different agents to coordinate.
 - Knowledge worker: delegate a task to a specialist.
-- Engineer: a protocol for agent discovery and task exchange; secure delegation remains a design responsibility.
+- Engineer: a protocol for agent discovery (via Agent Cards) and task exchange; secure delegation remains a design responsibility.
 - Source: https://a2a-protocol.org/
 
 ### AG-UI — agent/user interaction
 - Curious mind: a way for an app to show what an agent is doing.
-- Knowledge worker: updates that make a workflow more transparent.
-- Engineer: an event-based protocol connecting agent execution and user interfaces.
+- Knowledge worker: structured updates that make a workflow more transparent.
+- Engineer: an event-based protocol connecting agent execution loops and user interfaces.
 - Source: https://docs.ag-ui.com/
 
 ### llms.txt — documentation discovery
 - Curious mind: a concise guide to a website for AI tools.
 - Knowledge worker: a text-based index of useful documentation.
-- Engineer: a proposed Markdown site index; adoption and client behavior vary.
+- Engineer: a proposed Markdown site index placed at domain roots; adoption and client behavior vary.
 - Source: https://llmstxt.org/
+
+### MEMORY.md — portable working memory
+- Curious mind: a compact notebook of your preferences that follows you between assistants.
+- Knowledge worker: distilled context kept short and updated instead of duplicated.
+- Engineer: a private-by-default Markdown memory file synced across harnesses via `GET/POST /u/:handle/memory.md` (`mode: "replace"` to supersede outdated entries, `mode: "append"` to log dated notes).
 
 ## Starter AGENTS.md
 
@@ -66,15 +71,11 @@ description: Use when summarizing weekly notes and metrics into a concise brief.
 Do not invent facts or disclose sensitive information.
 ```
 
-## Starter checks
+## Starter MEMORY.md
 
-The site's builder checks for a lowercase hyphenated name, a description no longer than 1,024 characters, and nonempty instructions. These are basic hints, not a complete validator or security audit. Follow the current Agent Skills specification for authoritative requirements.
-
-## Emerging gaps
-
-- Provenance and permissions: how to establish origin and constrain execution of tools and skills.
-- Memory portability: how to share useful context across clients while protecting private data.
-- Evaluation: how to measure agent and skill behavior consistently across environments.
-- Delegation: how to propagate narrowly scoped permissions across organizational boundaries.
-
-These are open questions, not claims of universally adopted standards.
+```markdown
+# Working memory
+## Distilled context
+- Supersede outdated preferences rather than appending duplicate entries.
+- Keep active memory concise and free of credentials or sensitive personal data.
+```
