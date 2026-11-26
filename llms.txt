@@ -1,0 +1,11 @@
+# Agentic Atlas
+
+> A local-first, interactive introduction to AI agent conventions for consumers, knowledge workers, and engineers. Examples are illustrative; consult primary sources for current specifications.
+
+## Explore
+
+- [Standards and dossiers](./index.html#explore): AGENTS.md, Agent Skills, MCP, A2A, AG-UI, and llms.txt.
+- [Interactive lab](./index.html#sandbox): context estimates and a conceptual protocol trace.
+- [Skill builder](./index.html#builder): generate and download a starter SKILL.md locally.
+- [Emerging gaps](./index.html#gaps): provenance, memory portability, and evaluation.
+- [Full reference](./llms-full.txt): summaries, templates, caveats, and primary sources.
