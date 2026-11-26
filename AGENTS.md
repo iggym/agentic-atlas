@@ -1,12 +1,12 @@
 # AGENTS.md — Agentic Standards Studio
 
 ## Project Identity & Core Loop
-Agentic Standards Studio is a freemium interactive web application and edge control plane enabling engineers, knowledge workers, and consumers to adopt, audit, host, and share AI agent standards (`AGENTS.md`, `SKILL.md`, `MCP`, `A2A`, `AG-UI`, `llms.txt`, and portable `MEMORY.md`).
+Agentic Standards Studio is a zero-dependency, freemium interactive web application and edge control plane enabling engineers, knowledge workers, and curious consumers to adopt, audit, host, and monetize AI agent standards (`AGENTS.md`, `SKILL.md`, `MCP`, `A2A`, `AG-UI`, `llms.txt`, and portable `MEMORY.md`).
 
 ## Architecture & Stack Invariants
 - **Zero-Dependency Frontend:** `index.html` must remain 100% vanilla HTML5, CSS3, and ES2023+ JavaScript in a single standalone file. Strictly NO React, Vue, Svelte, TypeScript, Tailwind, npm, Vite, or bundlers.
 - **Approved CDNs Only:**
-  - GSAP 3.12+ (`gsap.min.js`) for lens morphing and packet-trace timeline animations.
+  - GSAP 3.12+ (`gsap.min.js`) for lens transitions and timeline scrubbers.
   - Supabase JS v2 (`@supabase/supabase-js@2`) via jsDelivr for Magic Link Auth and Postgres CRUD.
   - Google Fonts: `Bebas Neue` (headers), `Fraunces` (editorial prose), `IBM Plex Mono` (code/telemetry).
 - **Editorial Visual Tokens:**
