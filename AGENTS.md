@@ -1,8 +1,22 @@
-# Contributor instructions
+# AGENTS.md — Agentic Standards Studio
 
-- Agentic Atlas is a static, dependency-free educational site. Keep it usable without a build step or external services.
-- Serve with `python3 -m http.server 8000`; run `node --test tests/*.mjs` for checks.
-- Treat protocol examples, token estimates, and lint warnings as illustrative, not guarantees. Link to primary documentation and avoid unsupported compatibility claims.
-- Do not introduce credentials, client-side secret storage, tracking, or cloud services without an explicit design and user approval.
-- Keep interactive controls keyboard accessible and ensure layouts work on narrow screens.
-- Update README and the agent-readable reference files when changing public behavior or content.
+## Project Identity & Core Loop
+Agentic Standards Studio is a freemium interactive web application and edge control plane enabling engineers, knowledge workers, and consumers to adopt, audit, host, and share AI agent standards (`AGENTS.md`, `SKILL.md`, `MCP`, `A2A`, `AG-UI`, `llms.txt`, and portable `MEMORY.md`).
+
+## Architecture & Stack Invariants
+- **Zero-Dependency Frontend:** `index.html` must remain 100% vanilla HTML5, CSS3, and ES2023+ JavaScript in a single standalone file. Strictly NO React, Vue, Svelte, TypeScript, Tailwind, npm, Vite, or bundlers.
+- **Approved CDNs Only:**
+  - GSAP 3.12+ (`gsap.min.js`) for lens morphing and packet-trace timeline animations.
+  - Supabase JS v2 (`@supabase/supabase-js@2`) via jsDelivr for Magic Link Auth and Postgres CRUD.
+  - Google Fonts: `Bebas Neue` (headers), `Fraunces` (editorial prose), `IBM Plex Mono` (code/telemetry).
+- **Editorial Visual Tokens:**
+  - Void background `#000000`, elevated surfaces `#0a0a0a` / `#121212`, hairline borders `1px solid rgba(255,255,255,0.13)`, primary accent `#FF4F00` (International Orange).
+- **Persistence & Edge Compute:**
+  - Static host: Cloudflare Pages (output directory `/`, zero build command).
+  - Database & Auth: **Supabase** (Postgres with Row-Level Security). Do NOT use Cloudflare D1 or R2.
+  - Edge runtime: Single-file Cloudflare Worker (`worker.js`) using Web Crypto (`crypto.subtle` for SHA-256 provenance and Stripe HMAC verification) and Supabase REST API.
+- **Self-Compliance:** Keep `/llms.txt`, `/llms-full.txt`, and `ANTIGRAVITY-PLAN.md` synchronized with `index.html` and `worker.js`.
+
+## Verification Protocol
+- Run Browser Agent verification across desktop (`1440x900`) and mobile (`390x844` iPhone / `1024x768` iPad) viewports.
+- Confirm zero console errors, valid token math in the Context Sandbox, functional `#pack=` URL-hash sharing, and zero horizontal overflow on mobile.
