@@ -1,6 +1,6 @@
 # Agentic Standards Studio — Documentation Index
 
-This `docs/` directory captures the complete product goals, UX adoption principles, technical specifications, interface contracts, and phased execution plans for **Agentic Standards Studio** (`jobsiggy/agentic-atlas`).
+This `docs/` directory captures the complete product goals, UX adoption principles, technical specifications, interface contracts, and phased execution plans for **Agentic Standards Studio** (`iggym/agentic-atlas`).
 
 ## Documents in `docs/`
 

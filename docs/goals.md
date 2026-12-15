@@ -12,7 +12,7 @@ Transform **Agentic Standards Studio** from a static educational reference into 
 6. **`llms.txt` / `llms-full.txt`** — Domain-root Markdown discovery index and full reference corpus
 7. **`MEMORY.md`** — Portable, private-by-default cross-harness working memory with distilled context
 
-All persistence, auth, registry telemetry, and portable memory storage standardize on **Supabase** (Postgres + Magic Link Auth + Row-Level Security) paired with **Cloudflare Pages** and a single-file **Cloudflare Edge Worker (`worker.js`)**—strictly **never** Cloudflare D1 or R2—while keeping the frontend a zero-build, single-file `index.html`.
+All persistence, auth, registry telemetry, and portable memory storage standardize on **Supabase** (Postgres + Magic Link Auth + Row-Level Security) paired with **GitHub Pages** (static frontend at `https://iggym.github.io/agentic-atlas/`) and a single-file **Cloudflare Edge Worker (`worker.js`)**—strictly **never** Cloudflare D1 or R2—while keeping the frontend a zero-build, single-file `index.html`.
 
 ---
 

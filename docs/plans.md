@@ -37,7 +37,7 @@
 | `F27` | Stage 2 | **Per-Profile Live Remote MCP Server** (`POST /mcp/:handle` Streamable HTTP JSON-RPC 2.0 on Supabase) | `worker.js` | M1 |
 | `F28` | Core | Emerging Ecosystem Gap Radar & conditional Cloudflare Web Analytics snippet | `index.html` | M2 / M3 |
 | `F29` | QA | Automated Node unit/integration tests + Browser Agent multi-viewport verification | `tests/*.mjs`, `tests/e2e/**` | M1–M4 |
-| `F30` | Ops | Production GitHub, Supabase, Cloudflare Pages & Cloudflare Worker deployment readiness | `README.md`, `docs/plans.md` | M4 |
+| `F30` | Ops | Production GitHub Pages, Supabase & Cloudflare Worker deployment readiness | `README.md`, `docs/plans.md` | M4 |
 
 ---
 
@@ -94,29 +94,25 @@ When building resumes, work splits cleanly across three parallel specialist trac
    - Paste a GitHub repo URL in Repo-to-Standards, audit an untrusted skill in Security X-Ray, run a side-by-side Skill Playground dry-run, generate & download a `SKILL.md`, and reload a `#pack=...` URL in a fresh context to confirm exact state restoration.
    - Confirm **zero** `console.error` / `pageerror` events and **zero** horizontal overflow at `390px` width.
 
-### Step 4.2 — Production Deployment (GitHub + Supabase + Cloudflare)
-1. **GitHub Repository:**
-   - Primary repository: `https://github.com/jobsiggy/agentic-atlas` (authenticated collaborator: `iggym`; optional mirror/transfer to `iggym/agentic-standards-atlas` if desired).
+### Step 4.2 — Production Deployment (GitHub Pages + Supabase + Cloudflare Worker)
+1. **GitHub Repository & Pages (Static Frontend + `/llms*.txt`):**
+   - Repository: `https://github.com/iggym/agentic-atlas` (public).
+   - GitHub Pages: **Settings -> Pages -> Deploy from a branch**, branch `main`, folder `/ (root)`. No build step; `.nojekyll` at the repo root disables Jekyll so every file is served as-is.
+   - Live site: `https://iggym.github.io/agentic-atlas/` (also serves `/agentic-atlas/llms.txt` and `/agentic-atlas/llms-full.txt`). Every push to `main` redeploys automatically.
+   - Because the site lives under the `/agentic-atlas/` subpath, `index.html` must use **relative** asset/link paths (no leading `/`).
 2. **Supabase Setup (Replaces D1):**
    - Create a free Supabase project, open the SQL Editor, and execute [`supabase/schema.sql`](../supabase/schema.sql) (idempotent; safe to re-run).
-   - Enable Email Magic Link OTP under **Authentication -> Providers -> Email** and add your Cloudflare Pages domain to **Redirect URLs**.
+   - Enable Email Magic Link OTP under **Authentication -> Providers -> Email** and add `https://iggym.github.io/agentic-atlas/` (and `http://localhost:8000`) to **Redirect URLs**.
    - Copy `SUPABASE_URL`, `SUPABASE_ANON_KEY` (for `window.ATLAS_CONFIG`), and `SUPABASE_SERVICE_KEY` (for Cloudflare Worker secrets only).
-3. **Cloudflare Pages (Static Frontend + `/llms*.txt`):**
-   - Connect the GitHub repository to **Cloudflare Pages** with:
-     - **Framework preset:** `None`
-     - **Build command:** *(empty)*
-     - **Build output directory:** `/`
-   - Enable **Cloudflare Web Analytics** in Pages settings (or set `cfBeaconToken` in `window.ATLAS_CONFIG`).
-4. **Cloudflare Worker (`worker.js` Edge Control Plane):**
-   - Deploy [`worker.js`](../worker.js) to Cloudflare Workers and configure encrypted secrets:
+3. **Analytics (optional):**
+   - GitHub Pages has no built-in analytics. Add a Cloudflare Web Analytics token via `window.ATLAS_CONFIG.cfBeaconToken` (loaded only on non-localhost origins).
+4. **Cloudflare Worker (`worker.js` Edge Control Plane — separate origin):**
+   - GitHub Pages only serves static files, so the dynamic routes run on Cloudflare Workers at their own origin (e.g. `https://agentic-atlas.<account>.workers.dev` or a custom domain). Set `window.ATLAS_CONFIG.edgeOrigin` in `index.html` to that origin.
+   - Deploy [`worker.js`](../worker.js) and configure encrypted secrets:
      - `SUPABASE_URL`
      - `SUPABASE_SERVICE_KEY`
      - `STRIPE_WEBHOOK_SECRET`
      - `PROVENANCE_SIGNING_SECRET` *(optional, for Stage 2 signed manifests)*
-   - Bind custom routes on your domain:
-     - `<yourdomain>/u/*`
-     - `<yourdomain>/mcp/*`
-     - `<yourdomain>/api/*`
-     - `<yourdomain>/webhooks/stripe`
+   - Routes served by the Worker origin: `/u/*`, `/mcp/*`, `/api/*`, `/webhooks/stripe`. CORS headers already allow calls from the GitHub Pages origin.
 5. **Stripe Webhook & Creator Monetization:**
-   - Create a Stripe Payment Link for Pro upgrades (passing `?client_reference_id=<supabase_user_uuid>&prefilled_email=<email>` from the Vault Drawer) and point a Stripe webhook (`checkout.session.completed`) at `https://<yourdomain>/webhooks/stripe`.
+   - Create a Stripe Payment Link for Pro upgrades (passing `?client_reference_id=<supabase_user_uuid>&prefilled_email=<email>` from the Vault Drawer) and point a Stripe webhook (`checkout.session.completed`) at `https://<worker-origin>/webhooks/stripe`.
