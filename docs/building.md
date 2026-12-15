@@ -1,6 +1,6 @@
 # Implementation & Build Guide (`building.md`)
 
-This guide outlines the exact, step-by-step procedures for building, assembling, and verifying **Agentic Standards Studio** (`jobsiggy/agentic-atlas`).
+This guide outlines the exact, step-by-step procedures for building, assembling, and verifying **Agentic Standards Studio** (`iggym/agentic-atlas`).
 
 ---
 
@@ -112,7 +112,7 @@ Configure these in the Cloudflare Workers dashboard or `wrangler secret put`:
 
 ### 4.2 Configuring Auth
 1. Under **Authentication -> Providers -> Email**, ensure Email Magic Link is enabled.
-2. Under **Authentication -> URL Configuration**, add your Cloudflare Pages domain and `http://localhost:8000` to the **Redirect URLs**.
+2. Under **Authentication -> URL Configuration**, add `https://iggym.github.io/agentic-atlas/` and `http://localhost:8000` to the **Redirect URLs**.
 
 ---
 

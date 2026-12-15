@@ -3,13 +3,13 @@
 > An educational reference, interactive workbench, and optional hosted MCP/Markdown control plane for AI agent conventions (`AGENTS.md`, `SKILL.md`, `MCP`, `A2A`, `AG-UI`, `llms.txt`, and portable `MEMORY.md`).
 
 ## The stack
-- [AGENTS.md](https://agentic-standards.pages.dev/#std=agents-md): Repository-scoped project instructions and invariants.
-- [Agent Skills / SKILL.md](https://agentic-standards.pages.dev/#std=skill-md): Reusable procedures with YAML metadata and progressive disclosure.
-- [MCP](https://agentic-standards.pages.dev/#std=mcp): JSON-RPC protocol connecting assistants to external tools, prompts, and resources.
-- [A2A](https://agentic-standards.pages.dev/#std=a2a-acp): Cross-framework agent discovery and task delegation.
-- [AG-UI](https://agentic-standards.pages.dev/#std=ag-ui): Event-based protocol connecting agent execution and user interfaces.
-- [llms.txt](https://agentic-standards.pages.dev/#std=llms-txt): Domain-root Markdown index for documentation discovery.
-- [MEMORY.md](https://agentic-standards.pages.dev/#std=memory-md): Portable cross-harness working memory with distilled context.
+- [AGENTS.md](https://iggym.github.io/agentic-atlas/#std=agents-md): Repository-scoped project instructions and invariants.
+- [Agent Skills / SKILL.md](https://iggym.github.io/agentic-atlas/#std=skill-md): Reusable procedures with YAML metadata and progressive disclosure.
+- [MCP](https://iggym.github.io/agentic-atlas/#std=mcp): JSON-RPC protocol connecting assistants to external tools, prompts, and resources.
+- [A2A](https://iggym.github.io/agentic-atlas/#std=a2a-acp): Cross-framework agent discovery and task delegation.
+- [AG-UI](https://iggym.github.io/agentic-atlas/#std=ag-ui): Event-based protocol connecting agent execution and user interfaces.
+- [llms.txt](https://iggym.github.io/agentic-atlas/#std=llms-txt): Domain-root Markdown index for documentation discovery.
+- [MEMORY.md](https://iggym.github.io/agentic-atlas/#std=memory-md): Portable cross-harness working memory with distilled context.
 
 ## Reference & starter templates
-- [Complete reference, workbench guide, and starter templates](https://agentic-standards.pages.dev/llms-full.txt): Full plain-text corpus covering all standards, starter files, basic validation hints, and emerging ecosystem gaps.
+- [Complete reference, workbench guide, and starter templates](https://iggym.github.io/agentic-atlas/llms-full.txt): Full plain-text corpus covering all standards, starter files, basic validation hints, and emerging ecosystem gaps.

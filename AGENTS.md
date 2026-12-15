@@ -12,7 +12,7 @@ Agentic Standards Studio is a zero-dependency, freemium interactive web applicat
 - **Editorial Visual Tokens:**
   - Void background `#000000`, elevated surfaces `#0a0a0a` / `#121212`, hairline borders `1px solid rgba(255,255,255,0.13)`, primary accent `#FF4F00` (International Orange).
 - **Persistence & Edge Compute:**
-  - Static host: Cloudflare Pages (output directory `/`, zero build command).
+  - Static host: GitHub Pages (`https://iggym.github.io/agentic-atlas/`, deployed from branch `main`, folder `/`, zero build step, `.nojekyll` at root).
   - Database & Auth: **Supabase** (Postgres with Row-Level Security). Do NOT use Cloudflare D1 or R2.
   - Edge runtime: Single-file Cloudflare Worker (`worker.js`) using Web Crypto (`crypto.subtle` for SHA-256 provenance and Stripe HMAC verification) and Supabase REST API.
 - **Self-Compliance:** Keep `/llms.txt`, `/llms-full.txt`, and `ANTIGRAVITY-PLAN.md` synchronized with `index.html` and `worker.js`.

@@ -8,7 +8,7 @@ A starter, dependency-free educational atlas for the conventions and protocols u
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. No build, account, API key, or network connection is required. For a static host such as Cloudflare Pages, deploy the repository root with no build command.
+Open <http://localhost:8000>. No build, account, API key, or network connection is required. Live site: <https://iggym.github.io/agentic-atlas/> (GitHub Pages, deployed from `main` at the repository root with no build step).
 
 ## What's included
 
